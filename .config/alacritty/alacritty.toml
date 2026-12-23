@@ -1,0 +1,47 @@
+# Theme: Hyper, imported unchanged from alacritty/alacritty-theme.
+[general]
+import = ["~/.config/alacritty/themes/hyper.toml"]
+live_config_reload = true
+
+[window]
+padding = { x = 10, y = 8 }
+dynamic_padding = true
+opacity = 0.80
+
+[scrolling]
+history = 10000
+multiplier = 3
+
+[font]
+size = 12.0
+normal = { family = "DejaVu Sans Mono", style = "Book" }
+bold = { family = "DejaVu Sans Mono", style = "Bold" }
+italic = { family = "DejaVu Sans Mono", style = "Oblique" }
+bold_italic = { family = "DejaVu Sans Mono", style = "Bold Oblique" }
+
+[colors]
+draw_bold_text_with_bright_colors = false
+
+[cursor]
+style = { shape = "Beam", blinking = "Off" }
+unfocused_hollow = true
+
+[selection]
+save_to_clipboard = false
+
+# Let tmux copy over OSC 52 without allowing clipboard reads.
+[terminal]
+osc52 = "OnlyCopy"
+
+# Keep native copy, and forward the same shortcut to tmux's copy mode.
+# Both bindings run in order; native Copy is harmless without a native selection.
+[[keyboard.bindings]]
+key = "C"
+mods = "Control|Shift"
+action = "Copy"
+
+[[keyboard.bindings]]
+key = "C"
+mods = "Control|Shift"
+mode = "Alt"
+chars = "\u001b[99;6u"
